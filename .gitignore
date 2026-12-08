@@ -1,0 +1,29 @@
+# =====================================================================
+# GIT'İN GÖRMEYECEĞİ (GitHub'a YÜKLENMEYECEK) DOSYALAR
+# =====================================================================
+
+# Gerçek ayarlar: Gmail şifresi, TC şifreleme anahtarları, veritabanı şifresi
+# (Örneği: cekirdek/ayarlar.ornek.php)
+cekirdek/ayarlar.php
+
+# Kişisel notlar ve test hesap bilgileri
+PROJE_NOTLARI.md
+TEST_HESAPLARI.md
+
+# E-posta kayıtları ve geçici dosyalar
+kayitlar/*
+!kayitlar/.gitkeep
+*.log
+
+# Hazır kütüphaneler ("composer install" ile kurulur)
+vendor/
+
+# Geliştirme aracı ayarları
+.claude/
+
+# İşletim sistemi / editör çöpleri
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

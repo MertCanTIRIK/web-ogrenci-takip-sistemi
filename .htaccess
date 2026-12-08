@@ -1,0 +1,26 @@
+# =====================================================================
+# HOSTING GÜVENLİK AYARLARI (Apache)
+# Yayındaki sunucuda gizli klasörlere tarayıcıdan erişimi engeller.
+# =====================================================================
+
+# Klasör içeriği listelenmesin (dosya adları görünmesin)
+Options -Indexes
+
+RewriteEngine On
+
+# Gizli klasörler tarayıcıdan açılamaz
+# (cekirdek: ayarlar ve kod, veritabani: SQL, vendor: kütüphaneler,
+#  kayitlar: e-posta günlüğü, araclar: komut satırı araçları)
+RewriteRule ^(cekirdek|veritabani|vendor|kayitlar|araclar)(/|$) - [F,L,NC]
+
+# Geliştirme yönlendiricisi ve Composer dosyaları (kütüphane sürümlerini gösterir) yayında açılamaz
+RewriteRule ^(yonlendirici\.php|composer\.(json|lock))$ - [F,L,NC]
+
+# Not dosyaları (.md) açılamaz
+RewriteRule \.md$ - [F,L,NC]
+
+# Nokta ile başlayan gizli dosyalar (.htaccess, .env vb.) açılamaz
+RewriteRule (^|/)\. - [F,L]
+
+# Veri, günlük ve yedek türündeki dosyalar hiçbir klasörde açılamaz (ikinci güvenlik katmanı)
+RewriteRule \.(sql|log|json|lock|ini|bak|yedek|ps1|sh|txt|bat)$ - [F,L,NC]
