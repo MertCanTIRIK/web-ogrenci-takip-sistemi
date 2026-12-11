@@ -1,5 +1,12 @@
 # Öğrenci Takip Sistemi
 
+[Türkçe](#özellikler) | [English](#english)
+
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB%20%2F%20MySQL-003545?logo=mariadb&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Composer](https://img.shields.io/badge/Composer-885630?logo=composer&logoColor=white)
+
 **Okullar, dershaneler ve kurslar için çok kurumlu (SaaS) öğrenci takip sistemi.**
 Haftalık değerlendirme, yoklama, deneme sınavı sonuçları, muhasebe ve raporlar; admin, yönetici, öğretmen, muhasebeci, veli ve öğrenci için ayrı paneller.
 
@@ -14,8 +21,11 @@ Haftalık değerlendirme, yoklama, deneme sınavı sonuçları, muhasebe ve rapo
 - [Ekran görüntüleri](#ekran-görüntüleri)
 - [Kullanılan teknolojiler](#kullanılan-teknolojiler)
 - [Güvenlik](#güvenlik)
+- [Veritabanı](#veritabanı)
 - [Kurulum](#kurulum)
+- [Kendinize uyarlama](#kendinize-uyarlama)
 - [Klasör yapısı](#klasör-yapısı)
+- [English](#english)
 
 ## Özellikler
 
@@ -100,6 +110,20 @@ Proje baştan güvenlik öncelikli yazıldı ve saldırı testlerinden geçirild
 - **Sunucu:** Gizli klasörler ve dosya türleri `.htaccess` ile kapalı; geliştirme sunucusu izin listesiyle çalışır (`yonlendirici.php`).
 - **KVKK:** Kullanıcı sözleşmesi ve aydınlatma metni; onay sürümü, tarihi ve IP adresi kaydedilir, metin değişince herkesten yeniden onay istenir.
 
+## Veritabanı
+
+**MariaDB / MySQL** kullanılır. Bütün tablolar ve hazır ders listesi `veritabani/kurulum.sql` dosyasıyla kurulur. Her kayıt kurum numarasıyla (`kurum_id`) ayrılır.
+
+| Grup | Tablolar |
+|---|---|
+| Kurum ve hesaplar | `kurumlar`, `kullanicilar`, `eposta_baglantilari`, `veli_ogrenci`, `bekleyen_eslesmeler` |
+| Dersler | `dersler`, `kurum_dersleri`, `ogretmen_dersleri` |
+| Sınıflar | `siniflar`, `donemler`, `sinif_ogrencileri`, `sinif_ogretmenleri` |
+| Eğitim | `degerlendirmeler`, `yoklamalar`, `yoklama_detaylari`, `duyurular` |
+| Denemeler | `denemeler`, `deneme_siniflari`, `deneme_dersleri`, `deneme_sonuclari` |
+| Muhasebe | `ucret_planlari`, `taksitler`, `odemeler` |
+| Kayıt | `islem_kayitlari` |
+
 ## Kurulum
 
 Gerekenler: **PHP 8.2+** (eklentiler: `pdo_mysql`, `mbstring`, `openssl`, `zip`, `gd`), **MariaDB/MySQL**, **Composer**.
@@ -125,6 +149,14 @@ php -S localhost:8000 yonlendirici.php
 > Gmail ayarlanmazsa e-postalar gönderilmez, `kayitlar/epostalar.log` dosyasına yazılır.
 > Yayında Apache kullanılır; `.htaccess` gizli klasörleri korur. `ayarlar.php` içinde `gelistirme` mutlaka `false` olmalıdır.
 
+## Kendinize uyarlama
+
+- **Ayarlar:** Site adı, adres, veritabanı, gizli anahtarlar, Gmail ve kurum bilgileri `cekirdek/ayarlar.php` dosyasındadır (`ayarlar.ornek.php` dosyasından kopyalanır).
+- **Hazır ders listesi:** `veritabani/kurulum.sql` sonundaki ders listesini kendi derslerinizle değiştirin. Kurumlar kendi ders seçeneklerini panelden de düzenleyebilir.
+- **Renk temaları ve görünüm:** `varliklar/stil.css` (temalar CSS değişkenleriyle tanımlıdır) ve `varliklar/tema.js`.
+- **Giriş güvenliği:** Hatalı giriş sınırı, kilit süresi ve otomatik çıkış süresi `ayarlar.php` içindedir.
+- **Sözleşme metinleri:** `sozlesme.php`; metin değişince `ayarlar.php` içindeki `sozlesme_surumu` değerini artırın.
+
 ## Klasör yapısı
 
 ```
@@ -139,10 +171,51 @@ php -S localhost:8000 yonlendirici.php
 └── yonlendirici.php   Geliştirme sunucusu için izin listeli yönlendirici
 ```
 
-## Geliştirici
+## English
+
+### About
+A multi-tenant (SaaS) student tracking web application for schools, tutoring centers and courses. Each institution signs up on its own and only sees its own data. It covers weekly evaluations, attendance, mock exam results, tuition and installments, announcements and reports, with separate panels for admin, manager, teacher, accountant, parent and student, plus a platform super-admin.
+
+### Tech stack
+- **PHP 8.2+** (no framework) with **PDO**
+- **MariaDB / MySQL** (InnoDB, foreign keys)
+- Plain **HTML, CSS and JavaScript** (no frontend libraries)
+- Composer packages: **PhpSpreadsheet** (Excel), **PHPMailer** (Gmail SMTP), **Dompdf** (PDF)
+- Server-side SVG charts
+
+### Database
+All tables and the default course list are created by `veritabani/kurulum.sql`. Every record is scoped by institution (`kurum_id`). Tables cover institutions and accounts, courses, classes and terms, evaluations and attendance, mock exams, tuition plans, installments and payments, and an audit log.
+
+### Getting started
+Requirements: PHP 8.2+ (`pdo_mysql`, `mbstring`, `openssl`, `zip`, `gd`), MariaDB/MySQL and Composer. On Windows, XAMPP is the easiest option.
+
+```bash
+composer install
+mysql -u root < veritabani/kurulum.sql
+cp cekirdek/ayarlar.ornek.php cekirdek/ayarlar.php   # fill in keys, database and Gmail
+php araclar/super_admin_olustur.php
+php -S localhost:8000 yonlendirici.php
+```
+
+Without Gmail settings, emails are written to `kayitlar/epostalar.log` instead of being sent. In production use Apache and set `gelistirme` to `false` in `ayarlar.php`.
+
+### Customizing
+- All settings (site, database, secret keys, Gmail, institution details) are in `cekirdek/ayarlar.php`.
+- Edit the default course list at the end of `veritabani/kurulum.sql`.
+- Themes and colors are CSS variables in `varliklar/stil.css`.
+- Login limits, lockout and idle timeout are configured in `ayarlar.php`.
+
+### Security highlights
+Strict tenant isolation, prepared statements, CSRF tokens, a strict Content-Security-Policy, encrypted national ID numbers, `password_hash` passwords, login lockout, idle-session timeout, single-use email links and archive-instead-of-delete for all records.
+
+The UI and code comments are in Turkish.
+
+## Geliştirici / Developer
 
 **Mert Can Tırık**
 
-## Lisans
+## Lisans / License
 
 Tüm hakları saklıdır. Bu depo portföy amacıyla paylaşılmıştır; kod izinsiz kopyalanamaz, kullanılamaz veya satılamaz.
+
+All rights reserved. Shared for portfolio purposes; the code may not be copied, used or sold without permission.
