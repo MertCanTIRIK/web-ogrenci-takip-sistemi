@@ -1,4 +1,4 @@
-# Öğrenci Takip Sistemi
+# Öğrenci Takip Web
 
 [Türkçe](#özellikler) | [English](#english)
 

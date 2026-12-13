@@ -64,7 +64,7 @@ require __DIR__ . '/cekirdek/giris_ust.php';
     <ul>
         <li><b>Platform:</b> <?= $site ?> adlı web uygulaması ve ona bağlı bütün sayfa ve hizmetler.</li>
         <li><b>Proje Sahibi:</b> Platformun sahibi ve işleteni olan <?= $sahip ?>.</li>
-        <li><b>Kurum:</b> Platforma kayıt olan okul, dershane, kurs, yurt veya benzeri eğitim kurumu.</li>
+        <li><b>Kurum:</b> Platforma kayıt olan okul, dershane, kurs veya benzeri eğitim kurumu.</li>
         <li><b>Kurum Yetkilisi:</b> Kurum adına kayıt olan kişi (admin) ve onun yetkilendirdiği yöneticiler.</li>
         <li><b>Kullanıcı:</b> Platformda hesabı bulunan herkes (kurum yetkilisi, yönetici, muhasebeci, öğretmen, veli, öğrenci).</li>
         <li><b>Veri:</b> Platforma girilen, Platformda oluşan veya Platform üzerinden indirilen her türlü bilgi.</li>
@@ -273,7 +273,7 @@ require __DIR__ . '/cekirdek/giris_ust.php';
         <li><b>Proje Sahibine:</b> Sözleşmenin 6. maddesinde belirtilen amaçlarla.</li>
         <li><b>Hizmet sağlayıcılara:</b> Platformun barındırıldığı sunucu (hosting) sağlayıcısına ve e-posta gönderim
             hizmeti sağlayıcısına, yalnızca hizmetin sunulması için gereken ölçüde. E-posta hizmet sağlayıcısının
-            sunucuları yurt dışında bulunabilir; bu durumda aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak yapılır.</li>
+            sunucuları Türkiye dışında bulunabilir; bu durumda aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak yapılır.</li>
         <li><b>Yetkili kamu kurum ve kuruluşlarına:</b> Kanunen yetkili mercilerin talebi hâlinde.</li>
     </ul>
 
@@ -292,7 +292,7 @@ require __DIR__ . '/cekirdek/giris_ust.php';
     <ul>
         <li>Kişisel veri işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme,</li>
         <li>İşlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
-        <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+        <li>Türkiye'de veya Türkiye dışında aktarıldığı üçüncü kişileri bilme,</li>
         <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme,</li>
         <li>KVKK'nın 7. maddesindeki şartlar çerçevesinde silinmesini veya yok edilmesini isteme,</li>
         <li>Düzeltme, silme veya yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
